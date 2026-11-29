@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Boss of AI — Concept 3: B-Orbit Monogram (Boss of AI Command Mark) -->
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#F8F5EC" stroke="#111110" stroke-width="4"/>
+  <!-- Outer orbital track -->
+  <circle cx="60" cy="60" r="43" stroke="#111110" stroke-width="3" stroke-dasharray="4 6" opacity="0.65"/>
+  <!-- Bold geometric 'B' in sticker style -->
+  <path d="M40 31 H64 C74 31 81 37 81 45.5 C81 51.5 77 56 71.5 58 C78.5 60 83 65 83 72.5 C83 82 75 89 64 89 H40 V31 Z" fill="#C9F02E" stroke="#111110" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner counters of B -->
+  <path d="M51 42 H62 C66.5 42 69.5 44.5 69.5 48 C69.5 51.5 66.5 54 62 54 H51 V42 Z" fill="#F8F5EC" stroke="#111110" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M51 64 H63.5 C68.5 64 71.5 67 71.5 71 C71.5 75 68.5 78 63.5 78 H51 V64 Z" fill="#F8F5EC" stroke="#111110" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Orbiting AI satellite node -->
+  <circle cx="94" cy="34" r="7.5" fill="#111110"/>
+  <circle cx="94" cy="34" r="3" fill="#C9F02E"/>
+</svg>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -7,8 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { useAuth, type OAuthProvider } from "@/contexts/AuthContext";
+import { OAuthButtons } from "@/components/site/OAuthButtons";
 import { ROLES, roleBySlug } from "@/content/roles";
-import { WHATSAPP_COMMUNITY_URL } from "@/content/community";
+import { WHATSAPP_COMMUNITY_NAME, WHATSAPP_COMMUNITY_URL, WHATSAPP_QR_IMAGE } from "@/content/community";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -16,6 +18,7 @@ export const Join: React.FC = () => {
   const [params] = useSearchParams();
   const initialRole = roleBySlug(params.get("role") || "")?.slug ?? "students";
   const idea = params.get("idea") || "";
+  const { user, signInWithProvider, signOut } = useAuth();
 
   const [roleSlug, setRoleSlug] = useState<string>(initialRole);
   const [name, setName] = useState("");
@@ -24,6 +27,26 @@ export const Join: React.FC = () => {
   const [message, setMessage] = useState(idea ? `I'd like to take on: ${idea}\n\n` : "");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [oauthLoading, setOauthLoading] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    setName((prev) => prev || user.name || "");
+    setEmail((prev) => prev || user.email || "");
+  }, [user]);
+
+  const handleOAuthRegister = async (provider: OAuthProvider) => {
+    setError("");
+    setOauthLoading(true);
+    try {
+      await signInWithProvider(provider, `/join?role=${encodeURIComponent(roleSlug)}`);
+    } catch {
+      setError(`Could not start ${provider === "github" ? "GitHub" : "Google"} sign-in. Please check OAuth settings or fill in the form below.`);
+      setStatus("error");
+    } finally {
+      setOauthLoading(false);
+    }
+  };
 
   const role = useMemo(() => roleBySlug(roleSlug) ?? ROLES[0], [roleSlug]);
   const isAgent = role.slug === "agents";
@@ -95,13 +118,21 @@ export const Join: React.FC = () => {
             href={WHATSAPP_COMMUNITY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="brut-sm mt-8 flex items-start gap-3 rounded-xl p-4 hover:bg-accent hover:text-accent-foreground"
+            className="brut-sm mt-8 flex items-center justify-between gap-4 rounded-xl p-4 hover:bg-accent hover:text-accent-foreground"
           >
-            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-            <span>
-              <strong className="block">Join our WhatsApp community</strong>
-              <span className="text-sm">Open to everyone. Come empower ourselves together, no sign-up needed.</span>
+            <span className="flex items-start gap-3">
+              <MessageCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <span>
+                <strong className="block">Join “{WHATSAPP_COMMUNITY_NAME}” on WhatsApp</strong>
+                <span className="text-sm">Open to everyone. Click to join or scan the QR code—no sign-up needed.</span>
+              </span>
             </span>
+            <img
+              src={WHATSAPP_QR_IMAGE}
+              alt={`QR code to join the ${WHATSAPP_COMMUNITY_NAME} WhatsApp group`}
+              className="h-20 w-20 shrink-0 rounded-lg border-2 border-foreground bg-white p-1"
+              loading="lazy"
+            />
           </a>
         </div>
 
@@ -132,7 +163,7 @@ export const Join: React.FC = () => {
                 className="mt-6 inline-flex items-center gap-2 rounded-md border-2 border-foreground bg-accent px-4 py-2 text-sm font-bold text-accent-foreground"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden />
-                Join our WhatsApp community
+                Join “{WHATSAPP_COMMUNITY_NAME}” on WhatsApp
               </a>
             </div>
           ) : (
@@ -161,6 +192,35 @@ export const Join: React.FC = () => {
                   ))}
                 </div>
               </fieldset>
+
+              {user ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-foreground bg-accent/25 px-3.5 py-2.5 text-xs">
+                  <span>
+                    Signed in as <strong>{user.email}</strong> (prefilled below)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => signOut()}
+                    className="font-bold underline underline-offset-2 hover:text-foreground"
+                  >
+                    Use another account
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3 pt-1">
+                  <p className="label-mono text-muted-foreground">Quick register with OAuth</p>
+                  <OAuthButtons
+                    layout="row"
+                    disabled={oauthLoading || status === "sending"}
+                    onSelect={handleOAuthRegister}
+                  />
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <span className="h-px flex-1 bg-foreground/20" />
+                    <span className="font-mono uppercase tracking-wider">or enter details</span>
+                    <span className="h-px flex-1 bg-foreground/20" />
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label htmlFor="j-name" className="mb-1 block text-sm font-semibold">{isAgent ? "Agent name" : "Name"}</label>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Boss of AI — Concept 1: Orbit Keystone (Human Judgment Anchoring AI Orbit) -->
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#F8F5EC" stroke="#111110" stroke-width="4"/>
+  <!-- Tilted orbit ring -->
+  <ellipse cx="60" cy="60" rx="44" ry="20" transform="rotate(-24 60 60)" stroke="#111110" stroke-width="3.5" stroke-dasharray="6 6"/>
+  <!-- Secondary solid arc -->
+  <path d="M22 77 A44 20 -24 0 0 98 43" stroke="#111110" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Central human/keystone emblem (3-peak crown/agency core) -->
+  <path d="M40 72 L36 46 L50 55 L60 36 L70 55 L84 46 L80 72 Z" fill="#C9F02E" stroke="#111110" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="42" y="76" width="36" height="7" rx="3.5" fill="#111110"/>
+  <!-- Orbiting AI agent nodes -->
+  <circle cx="96" cy="40" r="6.5" fill="#C9F02E" stroke="#111110" stroke-width="3"/>
+  <circle cx="23" cy="76" r="5" fill="#111110"/>
+</svg>

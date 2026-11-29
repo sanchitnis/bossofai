@@ -17,3 +17,6 @@ build/
 *.tmp
 *.bak
 *.tsbuildinfo
+
+# Private local-only operational docs & runbooks (never commit to public repo)
+.private/

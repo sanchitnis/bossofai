@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Rocket, ShieldCheck, Zap, Brain } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Rocket, ShieldCheck, Zap, Brain, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Orbit } from "@/components/site/Orbit";
 import { PayForward, joinLink } from "@/components/site/RolePage";
 import { IDEAS, ROLES } from "@/content/roles";
+import { WHATSAPP_COMMUNITY_NAME, WHATSAPP_COMMUNITY_URL } from "@/content/community";
 
 const Hero: React.FC = () => {
   const [sel, setSel] = useState(0);
@@ -15,7 +16,10 @@ const Hero: React.FC = () => {
     <section className="relative overflow-hidden border-b-2 border-foreground">
       <div className="container mx-auto grid items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_1fr] md:py-20">
         <div>
-          <Badge variant="ink" className="mb-5">Early. Building in public.</Badge>
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <Badge variant="accent">Orbit-shift with AI</Badge>
+            <Badge variant="ink">Early. Building in public.</Badge>
+          </div>
           <h1 className="font-heading text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
             Be the <span className="mark-lime">boss</span> of AI.
           </h1>
@@ -79,6 +83,22 @@ const Bet: React.FC = () => (
         </p>
       </div>
     </div>
+
+    <figure className="brut mt-12 overflow-hidden rounded-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-foreground bg-secondary px-4 py-2.5 sm:px-6">
+        <span className="label-mono text-foreground">Human in the loop · Agents in orbit</span>
+        <span className="font-mono text-xs font-semibold text-foreground/80">Orbit-shift with AI</span>
+      </div>
+      <img
+        src="/studio-banner.jpg"
+        alt="Futuristic AI-native studio: autonomous robots collaborating at workstations while one human expert in the loop guides the workflow on panoramic orbital displays"
+        className="aspect-video w-full object-cover"
+        loading="lazy"
+      />
+      <figcaption className="border-t-2 border-foreground bg-card px-4 py-3 text-sm text-muted-foreground sm:px-6">
+        Agents handle the throughput; one human expert holds the judgment, direction, and final sign-off.
+      </figcaption>
+    </figure>
   </section>
 );
 
@@ -306,11 +326,17 @@ export const Index: React.FC = () => (
       <h2 className="font-heading text-4xl font-extrabold tracking-tight sm:text-6xl">
         Ready to <span className="mark-lime">orbit-shift</span>?
       </h2>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button asChild variant="accent" size="lg">
           <Link to="/join">
             Join free <ArrowRight className="h-4 w-4" />
           </Link>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+            <MessageCircle className="h-4 w-4" aria-hidden />
+            Join “{WHATSAPP_COMMUNITY_NAME}” on WhatsApp
+          </a>
         </Button>
       </div>
     </section>

@@ -1,14 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { LogIn } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { useAuth } from "@/contexts/AuthContext";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OAuthButtons } from "@/components/site/OAuthButtons";
 
 export const MemberPortal: React.FC = () => {
-  const { user, loading, signInWithGoogle } = useAuth();
+  const { user, loading, signInWithProvider } = useAuth();
 
   if (loading) {
     return (
@@ -24,10 +23,18 @@ export const MemberPortal: React.FC = () => {
         <div className="container mx-auto max-w-md px-4 py-20 text-center">
           <div className="brut rounded-2xl p-8">
             <h1 className="font-heading text-3xl font-extrabold">Sign in</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Sign in with Google to see your member profile.</p>
-            <Button onClick={() => signInWithGoogle()} variant="accent" className="mt-6 w-full">
-              <LogIn className="h-4 w-4" /> Sign in with Google
-            </Button>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Sign in with Google or GitHub to view your Boss of AI member profile.
+            </p>
+            <div className="mt-6">
+              <OAuthButtons onSelect={(provider) => signInWithProvider(provider, "/portal")} />
+            </div>
+            <p className="mt-5 text-xs text-muted-foreground">
+              New here?{" "}
+              <Link to="/join" className="font-bold underline decoration-2 underline-offset-2">
+                Register on /join
+              </Link>
+            </p>
           </div>
         </div>
       </Layout>

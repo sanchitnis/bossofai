@@ -1,6 +1,8 @@
 # COLLABORATOR GETTING STARTED GUIDE: PROJECT PRODIGY
 
-> **Welcome to Project PRODIGY!** Project PRODIGY operates on a two-tier collaborator structure:
+> **Welcome to Project PRODIGY (now Boss of AI — `bossofai.org`)!**  
+> Before contributing, read our human collaboration & AI transparency rules in [`GETTING-STARTED.md`](../GETTING-STARTED.md#humanhumanai-collaboration-dos-and-donts).  
+> Project PRODIGY operates on a two-tier collaborator structure:
 > 1. **Core Meta-Venture Contributors (Project 0)**: Building, resourcing, deploying, and scaling PRODIGY itself in this GitHub repository.
 > 2. **Community Users & Secondary Contributors**: Creating downstream project probes, learning via the Srujana Pathway, building external project repos, and sharing artifacts for community use.
 

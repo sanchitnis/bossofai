@@ -122,6 +122,54 @@
     transform: rotate(360deg);
   }
 }
+@keyframes orbit-shift-ring {
+  0%, 18% {
+    transform: scale(0.4588);
+    opacity: 0.95;
+  }
+  28%, 48% {
+    transform: scale(0.7294);
+    opacity: 0.95;
+  }
+  58%, 86% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  94% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+  95%, 100% {
+    transform: scale(0.4588);
+    opacity: 0;
+  }
+}
+@keyframes orbit-shift-pulse {
+  0%, 24% {
+    transform: scale(0.4588);
+    opacity: 0;
+  }
+  28% {
+    transform: scale(0.4588);
+    opacity: 0.55;
+  }
+  44% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  54% {
+    transform: scale(0.7294);
+    opacity: 0;
+  }
+  58% {
+    transform: scale(0.7294);
+    opacity: 0.55;
+  }
+  78%, 100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
 .orbit-spin {
   animation: orbit-spin var(--orbit-speed, 40s) linear infinite;
   transform-origin: 50% 50%;
@@ -130,14 +178,31 @@
   animation: orbit-spin var(--orbit-speed, 60s) linear infinite reverse;
   transform-origin: 50% 50%;
 }
+.orbit-shift-ring {
+  animation: orbit-shift-ring 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 50% 50%;
+}
+.orbit-shift-pulse {
+  animation: orbit-shift-pulse 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 50% 50%;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .orbit-spin,
-  .orbit-spin-rev {
+  .orbit-spin-rev,
+  .orbit-shift-ring,
+  .orbit-shift-pulse {
     animation: none;
+  }
+  .orbit-shift-ring {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .orbit-shift-pulse {
+    opacity: 0;
   }
   * {
     transition-duration: 0.01ms !important;

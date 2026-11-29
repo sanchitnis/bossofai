@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120" fill="none">
+  <!-- Boss of AI — Horizontal Lockup with Official Tagline ("Orbit-shift with AI") -->
+  <g transform="translate(8 14) scale(0.92)">
+    <ellipse cx="50" cy="50" rx="42" ry="17" transform="rotate(-28 50 50)" stroke="#111110" stroke-width="4"/>
+    <path d="M39 28 H61 L58 48 L76 37 L68 62 H32 L24 37 L42 48 Z" fill="#C9F02E" stroke="#111110" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="32" y="62" width="36" height="9" fill="#C9F02E" stroke="#111110" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="87.9" cy="34.8" r="6" fill="#C9F02E" stroke="#111110" stroke-width="3.5"/>
+    <circle cx="12.1" cy="65.2" r="6" fill="#C9F02E" stroke="#111110" stroke-width="3.5"/>
+  </g>
+  <rect x="303" y="70" width="52" height="7" fill="#C9F02E"/>
+  <text x="116" y="63" fill="#111110" font-family="'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">
+    Boss of AI
+  </text>
+  <text x="118" y="96" fill="#111110" font-family="'JetBrains Mono', 'Instrument Sans', ui-monospace, monospace" font-size="16" font-weight="600" letter-spacing="0.8">
+    Orbit-shift with AI
+  </text>
+</svg>

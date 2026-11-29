@@ -7,8 +7,9 @@ interface OrbitProps {
 }
 
 /**
- * Signature motif: concentric orbits around "YOU". Strokes use currentColor so it
- * follows light/dark; motion stops under prefers-reduced-motion (see index.css).
+ * Signature motif (Option B): "YOU" stays anchored at the center while your
+ * active capability ring steps outward across orbits (inner -> middle -> outer)
+ * as AI agent nodes orbit around you. Motion stops under prefers-reduced-motion.
  */
 export const Orbit: React.FC<OrbitProps> = ({ className = "", center = "YOU" }) => {
   const rings = [
@@ -21,13 +22,61 @@ export const Orbit: React.FC<OrbitProps> = ({ className = "", center = "YOU" }) 
       viewBox="0 0 400 400"
       className={className}
       role="img"
-      aria-label="Orbit diagram: you at the centre, learning, building and serving orbiting around you"
+      aria-label="Orbit-shift diagram: you at the centre as your capability ring steps outward across orbits while AI agents orbit around you"
     >
+      {/* Static reference tracks */}
       <g fill="none" stroke="currentColor" strokeWidth="2">
         {rings.map((ring) => (
-          <circle key={ring.r} cx="200" cy="200" r={ring.r} strokeDasharray="3 7" opacity="0.55" />
+          <circle key={ring.r} cx="200" cy="200" r={ring.r} strokeDasharray="3 7" opacity="0.4" />
         ))}
       </g>
+
+      {/* Subtle radial jump guide (inner -> outer orbit) */}
+      <line
+        x1="255"
+        y1="145"
+        x2="320"
+        y2="80"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeDasharray="3 4"
+        opacity="0.35"
+      />
+      <path
+        d="M311 81 L321 79 L319 89"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.45"
+      />
+
+      {/* Outward pulse wave when jumping to the next orbit */}
+      <circle
+        cx="200"
+        cy="200"
+        r="170"
+        fill="none"
+        stroke="hsl(var(--accent))"
+        strokeWidth="5"
+        vectorEffect="non-scaling-stroke"
+        className="orbit-shift-pulse"
+      />
+
+      {/* Active reach/capability ring stepping outward across the three tracks */}
+      <circle
+        cx="200"
+        cy="200"
+        r="170"
+        fill="none"
+        stroke="hsl(var(--accent))"
+        strokeWidth="4"
+        vectorEffect="non-scaling-stroke"
+        className="orbit-shift-ring"
+      />
+
+      {/* Orbiting AI agent nodes */}
       {rings.map((ring, i) => {
         const a = (ring.dot * Math.PI) / 180;
         return (
@@ -47,6 +96,8 @@ export const Orbit: React.FC<OrbitProps> = ({ className = "", center = "YOU" }) 
           </g>
         );
       })}
+
+      {/* Anchored human core */}
       <circle cx="200" cy="200" r="44" fill="hsl(var(--accent))" stroke="currentColor" strokeWidth="3" />
       <text
         x="200"

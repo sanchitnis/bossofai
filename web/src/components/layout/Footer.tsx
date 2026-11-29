@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
-import { WHATSAPP_COMMUNITY_URL } from "@/content/community";
+import { WHATSAPP_COMMUNITY_NAME, WHATSAPP_COMMUNITY_URL } from "@/content/community";
+import { OrbitCrownMark } from "@/components/site/BrandMark";
 
 const cols = [
   {
@@ -46,6 +47,15 @@ export const Footer: React.FC = () => (
     <div className="container mx-auto py-14">
       <div className="grid gap-10 md:grid-cols-5">
         <div className="md:col-span-2">
+          <Link to="/" className="mb-5 inline-flex items-center gap-3 text-background">
+            <OrbitCrownMark className="h-10 w-10 shrink-0" />
+            <div>
+              <span className="block font-heading text-xl font-extrabold tracking-tight">Boss of AI</span>
+              <span className="block font-mono text-xs uppercase tracking-[0.14em] text-accent">
+                Orbit-shift with AI
+              </span>
+            </div>
+          </Link>
           <p className="font-heading text-3xl font-extrabold leading-tight tracking-tight">
             AI is cheap.
             <br />
@@ -61,7 +71,7 @@ export const Footer: React.FC = () => (
             className="mt-5 inline-flex items-center gap-2 rounded-md border-2 border-accent bg-accent px-4 py-2 text-sm font-bold text-accent-foreground hover:opacity-90"
           >
             <MessageCircle className="h-4 w-4" aria-hidden />
-            Join our WhatsApp community
+            Join “{WHATSAPP_COMMUNITY_NAME}” on WhatsApp
           </a>
           <div className="mt-4 flex gap-3">
             <a href="https://github.com/sanchitnis/bossofai" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-md border-2 border-background/40 p-2 hover:bg-accent hover:text-accent-foreground">

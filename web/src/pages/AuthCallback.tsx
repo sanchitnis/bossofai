@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { Loader2 } from "lucide-react";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { OrbitCrownMark } from "@/components/site/BrandMark";
 
 export const AuthCallback: React.FC = () => {
   const navigate = useNavigate();
@@ -49,11 +50,12 @@ export const AuthCallback: React.FC = () => {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-[#080c14] flex flex-col items-center justify-center text-slate-100 space-y-4">
-      <Loader2 className="h-8 w-8 text-cyan-400 animate-spin" />
-      <p className="text-sm font-medium text-slate-300">
-        Authenticating with Google OAuth...
-      </p>
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 text-foreground">
+      <OrbitCrownMark className="h-12 w-12" />
+      <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+        <Loader2 className="h-4 w-4 animate-spin text-foreground" aria-hidden />
+        <span>Completing sign-in…</span>
+      </div>
     </div>
   );
 };

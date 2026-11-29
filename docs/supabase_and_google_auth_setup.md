@@ -51,15 +51,27 @@ This guide details how to configure your **Supabase** backend and enable **Googl
 
 ---
 
-## 4. Enable Google Provider in Supabase
+## 4. Enable Google & GitHub Providers in Supabase
 
+### Google Provider
 1. In Supabase Dashboard, navigate to **Authentication** → **Providers** → **Google**.
 2. Toggle Google to **Enabled**.
-3. Paste the **Client ID** and **Client Secret**.
-4. In **Authentication** → **URL Configuration**:
+3. Paste the **Client ID** and **Client Secret** from Google Cloud Console.
+
+### GitHub Provider
+1. In GitHub, go to **Settings** → **Developer settings** → **OAuth Apps** → **New OAuth App**.
+2. Set:
+   - **Application name**: `Boss of AI`
+   - **Homepage URL**: `https://bossofai.org`
+   - **Authorization callback URL**: `https://<your-project-ref>.supabase.co/auth/v1/callback`
+3. Click **Register application**, then generate a **Client Secret** and copy both **Client ID** and **Client Secret**.
+4. In Supabase Dashboard → **Authentication** → **Providers** → **GitHub**, toggle **Enabled** and paste the GitHub **Client ID** and **Client Secret**.
+
+### URL Configuration (Shared by Google & GitHub)
+1. In **Authentication** → **URL Configuration**:
    - **Site URL**: `https://bossofai.org` (or `https://bossofai.vercel.app` / `http://localhost:8080` during development).
-   - **Redirect URLs**: Add `https://bossofai.org/auth/callback`, `https://bossofai.vercel.app/auth/callback`, and `http://localhost:8080/auth/callback`.
-5. Click **Save**.
+   - **Redirect URLs**: Add `https://bossofai.org/auth/callback`, `https://www.bossofai.org/auth/callback`, `https://bossofai.vercel.app/auth/callback`, and `http://localhost:8080/auth/callback`.
+2. Click **Save**.
 
 ---
 

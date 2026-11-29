@@ -3,12 +3,16 @@ import { Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import type { DBUser, UserRole } from "@/types/database";
 
+export type OAuthProvider = "google" | "github";
+
 interface AuthContextType {
   session: Session | null;
   user: DBUser | null;
   role: UserRole | null;
   loading: boolean;
-  signInWithGoogle: () => Promise<void>;
+  signInWithProvider: (provider: OAuthProvider, redirectPath?: string) => Promise<void>;
+  signInWithGoogle: (redirectPath?: string) => Promise<void>;
+  signInWithGitHub: (redirectPath?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -18,10 +22,24 @@ const AuthContext = createContext<AuthContextType>({
   user: null,
   role: null,
   loading: true,
+  signInWithProvider: async () => {},
   signInWithGoogle: async () => {},
+  signInWithGitHub: async () => {},
   signOut: async () => {},
   refreshProfile: async () => {},
 });
+
+const metadataName = (sess: Session) =>
+  (sess.user.user_metadata?.full_name as string | undefined) ??
+  (sess.user.user_metadata?.name as string | undefined) ??
+  (sess.user.user_metadata?.user_name as string | undefined) ??
+  sess.user.email ??
+  "Boss of AI Member";
+
+const metadataAvatar = (sess: Session) =>
+  (sess.user.user_metadata?.avatar_url as string | undefined) ??
+  (sess.user.user_metadata?.picture as string | undefined) ??
+  null;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -29,15 +47,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const fetchOrCreateUser = async (sess: Session, retries = 2) => {
+    const resolvedName = metadataName(sess);
+    const resolvedAvatar = metadataAvatar(sess);
+
     if (!isSupabaseConfigured()) {
       // Mock local fallback user if Supabase env vars not configured yet
       setUser({
         id: sess.user.id,
         email: sess.user.email ?? "member@bossofai.org",
-        name: sess.user.user_metadata?.full_name ?? "Boss of AI Member",
+        name: resolvedName,
         role: "student",
         institution: "Brain GYM Academic Node",
-        avatar: sess.user.user_metadata?.avatar_url ?? null,
+        avatar: resolvedAvatar,
         points: 100,
         stage: "Stage 1",
         badge: "Brain GYM Active",
@@ -65,9 +86,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             {
               id: sess.user.id,
               email: sess.user.email ?? "",
-              name: sess.user.user_metadata?.full_name ?? sess.user.email ?? "Boss of AI Member",
+              name: resolvedName,
               role: "student",
-              avatar: sess.user.user_metadata?.avatar_url ?? null,
+              avatar: resolvedAvatar,
               points: 50,
               stage: "Stage 1",
               badge: "Brain GYM Cadet",
@@ -123,39 +144,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signInWithGoogle = async () => {
-    sessionStorage.setItem("auth_redirect", window.location.pathname);
+  const signInWithProvider = async (provider: OAuthProvider, redirectPath?: string) => {
+    const target = redirectPath ?? `${window.location.pathname}${window.location.search}`;
+    sessionStorage.setItem("auth_redirect", target);
 
     if (!isSupabaseConfigured()) {
-      // Demo simulated login when in local preview mode
+      const label = provider === "github" ? "GitHub" : "Google";
       const mockSession = {
         user: {
-          id: "demo-user-123",
-          email: "demo.student@bossofai.org",
-          user_metadata: { full_name: "Demo Student (HEITL)", avatar_url: null },
+          id: `demo-${provider}-123`,
+          email: `demo.${provider}@bossofai.org`,
+          user_metadata: { full_name: `Demo Member (${label})`, avatar_url: null },
         },
       } as unknown as Session;
       setSession(mockSession);
-      fetchOrCreateUser(mockSession);
+      await fetchOrCreateUser(mockSession);
       return;
     }
 
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-        queryParams: {
-          access_type: "offline",
-          prompt: "consent",
-        },
-      },
-    });
+    const options: {
+      redirectTo: string;
+      scopes?: string;
+      queryParams?: Record<string, string>;
+    } = {
+      redirectTo: `${window.location.origin}/auth/callback`,
+    };
+
+    if (provider === "google") {
+      options.queryParams = { access_type: "offline", prompt: "consent" };
+    } else if (provider === "github") {
+      options.scopes = "read:user user:email";
+    }
+
+    const { error } = await supabase.auth.signInWithOAuth({ provider, options });
 
     if (error) {
-      console.error("Google sign in error:", error.message);
+      console.error(`${provider} sign in error:`, error.message);
       throw error;
     }
   };
+
+  const signInWithGoogle = (redirectPath?: string) => signInWithProvider("google", redirectPath);
+  const signInWithGitHub = (redirectPath?: string) => signInWithProvider("github", redirectPath);
 
   const signOut = async () => {
     if (isSupabaseConfigured()) {
@@ -172,7 +202,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         role: user?.role ?? null,
         loading,
+        signInWithProvider,
         signInWithGoogle,
+        signInWithGitHub,
         signOut,
         refreshProfile,
       }}

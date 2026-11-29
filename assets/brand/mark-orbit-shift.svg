@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Boss of AI — Concept 2: Orbit Shift Core (Evolution of current favicon motif) -->
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#111110"/>
+  <!-- Outer dashed orbit -->
+  <circle cx="60" cy="60" r="41" stroke="#F8F5EC" stroke-width="3.5" stroke-dasharray="6 7" opacity="0.75"/>
+  <!-- Inner solid orbital shift arc -->
+  <path d="M60 30 A30 30 0 1 1 30 60" stroke="#C9F02E" stroke-width="4" stroke-linecap="round"/>
+  <!-- Human anchor core -->
+  <circle cx="60" cy="60" r="17" fill="#C9F02E" stroke="#111110" stroke-width="3"/>
+  <circle cx="60" cy="60" r="5.5" fill="#111110"/>
+  <!-- Orbit-shift vector node (top right) -->
+  <circle cx="90" cy="31" r="8" fill="#F8F5EC" stroke="#111110" stroke-width="3"/>
+  <circle cx="29" cy="87" r="5" fill="#C9F02E"/>
+</svg>

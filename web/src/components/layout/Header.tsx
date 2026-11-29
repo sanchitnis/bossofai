@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTheme } from "next-themes";
-import { ChevronDown, LogIn, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
+import { ChevronDown, Github, LogIn, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -14,6 +14,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { DepthToggle } from "@/components/site/Depth";
+import { OrbitCrownMark } from "@/components/site/BrandMark";
+import { GoogleIcon } from "@/components/site/OAuthButtons";
 
 const roleLinks = [
   { label: "Students", to: "/students" },
@@ -41,12 +43,8 @@ const moreLinks = [
 ];
 
 const Logo: React.FC = () => (
-  <Link to="/" className="group flex items-center gap-2" aria-label="Boss of AI home">
-    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden>
-      <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="3 4" />
-      <circle cx="20" cy="20" r="8" fill="hsl(var(--accent))" stroke="currentColor" strokeWidth="2" />
-      <circle cx="34" cy="14" r="3.5" fill="currentColor" className="origin-center transition-transform group-hover:translate-x-0.5" />
-    </svg>
+  <Link to="/" className="group flex items-center gap-2.5" aria-label="Boss of AI home">
+    <OrbitCrownMark className="h-9 w-9 shrink-0" animateNodes />
     <span className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight">
       Boss of <span className="mark-lime">AI</span>
     </span>
@@ -54,7 +52,7 @@ const Logo: React.FC = () => (
 );
 
 export const Header: React.FC = () => {
-  const { user, signInWithGoogle, signOut } = useAuth();
+  const { user, signInWithProvider, signOut } = useAuth();
   const { resolvedTheme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -139,9 +137,22 @@ export const Header: React.FC = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onClick={() => signInWithGoogle()}>
-              <LogIn className="h-3.5 w-3.5" /> Sign in
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
+                  <LogIn className="h-3.5 w-3.5" /> Sign in <ChevronDown className="h-3 w-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-52">
+                <DropdownMenuLabel className="label-mono text-muted-foreground">Continue with</DropdownMenuLabel>
+                <DropdownMenuItem onClick={() => signInWithProvider("google")}>
+                  <GoogleIcon className="mr-2 h-4 w-4" /> Google
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => signInWithProvider("github")}>
+                  <Github className="mr-2 h-4 w-4" /> GitHub
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
 
           <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex">
@@ -187,11 +198,16 @@ export const Header: React.FC = () => {
             </div>
             <div className="flex items-center justify-between gap-3">
               <DepthToggle />
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {!user && (
-                  <Button variant="outline" size="sm" onClick={() => signInWithGoogle()}>
-                    Sign in
-                  </Button>
+                  <>
+                    <Button variant="outline" size="sm" onClick={() => signInWithProvider("google")}>
+                      <GoogleIcon className="h-3.5 w-3.5" /> Google
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => signInWithProvider("github")}>
+                      <Github className="h-3.5 w-3.5" /> GitHub
+                    </Button>
+                  </>
                 )}
                 <Button asChild variant="accent" size="sm">
                   <Link to="/join">Join free</Link>
