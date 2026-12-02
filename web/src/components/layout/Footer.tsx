@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { WHATSAPP_COMMUNITY_NAME, WHATSAPP_COMMUNITY_URL } from "@/content/community";
+import { LEGAL_ADDRESS, LEGAL_EMAIL, LEGAL_ENTITY_NAME } from "@/content/legal";
 import { OrbitCrownMark } from "@/components/site/BrandMark";
 
 const cols = [
@@ -33,11 +34,16 @@ const cols = [
     ],
   },
   {
-    title: "Trust",
+    title: "Trust & Legal",
     links: [
       ["Safety", "/safety"],
       ["Evidence", "/evidence"],
       ["Join free", "/join"],
+      ["Terms & Conditions", "/terms"],
+      ["Privacy Policy", "/privacy"],
+      ["Refund & Cancellation", "/refund-policy"],
+      ["Shipping & Delivery", "/delivery-policy"],
+      ["Contact & Entity", "/contact"],
     ],
   },
 ] as const;
@@ -106,9 +112,14 @@ export const Footer: React.FC = () => (
           </div>
         ))}
       </div>
-      <p className="mt-12 border-t border-background/20 pt-6 font-mono text-xs text-background/60">
-        bossofai.org · Early and building in public · info@bossofai.org
-      </p>
+      <div className="mt-12 border-t border-background/20 pt-6 font-mono text-xs text-background/60 space-y-1">
+        <p>
+          bossofai.org · Early and building in public · {LEGAL_EMAIL}
+        </p>
+        <p>
+          bossofai.org is owned and operated by {LEGAL_ENTITY_NAME} · {LEGAL_ADDRESS}
+        </p>
+      </div>
     </div>
   </footer>
 );

@@ -16,6 +16,7 @@ import { AuthCallback } from "@/pages/AuthCallback";
 import { MemberPortal } from "@/pages/MemberPortal";
 import { NotFound } from "@/pages/NotFound";
 import { ProdiGymStart } from "@/pages/ProdiGymStart";
+import { TermsPage, PrivacyPage, RefundPolicyPage, ServiceDeliveryPage, ContactPage } from "@/pages/Legal";
 
 export function App() {
   return (
@@ -48,6 +49,16 @@ export function App() {
               <Route path="/portal" element={<MemberPortal />} />
               <Route path="/prodigym" element={<ProdiGymStart />} />
               <Route path="/prodigym/start" element={<ProdiGymStart />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+              <Route path="/refund-policy" element={<RefundPolicyPage />} />
+              <Route path="/refund" element={<Navigate to="/refund-policy" replace />} />
+              <Route path="/delivery-policy" element={<ServiceDeliveryPage />} />
+              <Route path="/shipping-policy" element={<Navigate to="/delivery-policy" replace />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <Toaster richColors position="top-right" />

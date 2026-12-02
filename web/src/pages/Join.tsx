@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ export const Join: React.FC = () => {
   const [email, setEmail] = useState("");
   const [org, setOrg] = useState("");
   const [message, setMessage] = useState(idea ? `I'd like to take on: ${idea}\n\n` : "");
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [oauthLoading, setOauthLoading] = useState(false);
@@ -55,6 +56,11 @@ export const Join: React.FC = () => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) {
       setError("Please add your name and email.");
+      setStatus("error");
+      return;
+    }
+    if (!consent) {
+      setError("Please confirm consent to the Privacy Policy and Terms before submitting.");
       setStatus("error");
       return;
     }
@@ -247,6 +253,26 @@ export const Join: React.FC = () => {
                 <Textarea id="j-msg" value={message} onChange={(e) => setMessage(e.target.value)} />
               </div>
 
+              <label className="flex items-start gap-2.5 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-2 border-foreground accent-foreground"
+                />
+                <span>
+                  I confirm I am 18+ (or participating via authorized parent/institution) and agree to the{" "}
+                  <Link to="/terms" className="font-semibold text-foreground underline">
+                    Terms &amp; Conditions
+                  </Link>{" "}
+                  and{" "}
+                  <Link to="/privacy" className="font-semibold text-foreground underline">
+                    Privacy Policy
+                  </Link>{" "}
+                  (we use your details only for Boss of AI correspondence; email info@bossofai.org to delete them).
+                </span>
+              </label>
+
               {status === "error" && (
                 <p role="alert" className="rounded-lg border-2 border-destructive bg-destructive/10 p-3 text-sm font-semibold text-destructive">
                   {error}
@@ -256,9 +282,6 @@ export const Join: React.FC = () => {
               <Button type="submit" variant="accent" size="lg" className="w-full" disabled={status === "sending"}>
                 {status === "sending" ? "Sending…" : role.soon ? "Join the waitlist" : isAgent ? "Join the team" : "Join free"}
               </Button>
-              <p className="text-xs text-muted-foreground">
-                We use your details only to contact you about Boss of AI. Email info@bossofai.org to have them removed.
-              </p>
             </form>
           )}
         </div>
