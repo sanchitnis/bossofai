@@ -16,7 +16,7 @@ Each collaborative project lives in its own repository (or active `bossofai/proj
 | **AI-Gurukul 2.0 (Teacher CoE)** | [`projects/project1aigurukul/`](./project1aigurukul/) *(spinning out to `sanchitnis/aigurukul`)* | Stage 1–2 | Pedagogy & teacher-training experts, Stage 4 Heavy reviewers. |
 | **MedAegis 360 (Healthcare Med-Cyber)** | [`projects/project2medicolegal/`](./project2medicolegal/) | Stage 2: Spec | Clinical, medicolegal/DPDPA, and healthcare cybersecurity reviewers. |
 | **PROdiGYM (Gym for Brain)** | [`projects/project3prodigym/`](./project3prodigym/) | Stage 2: Spec (v3) | Psychometrician, habit coach, DPDP lawyer, security/IP reviewers, Socratic Gurus. |
-| **AI Transformation (FDE Arm)** | [`bossofaiorg/ai-transformation`](https://github.com/bossofaiorg/ai-transformation) *(private org repo — invite-based)* | Stage 4 review (`7da8b69`) | Enterprise CTOs, FDE practitioners, Mode 2 Stage 4 reviewers, pilot orgs. |
+| **AI Transformation (FDE Arm + Internal Portal)** | [`bossofaiorg/ai-transformation`](https://github.com/bossofaiorg/ai-transformation) *(private org repo — invite-based; includes `organizations-ai-hub/`)* | Stage 4 review (`7da8b69`) + portal moved from `reva-ai-hub-web` | Enterprise CTOs, FDE practitioners, Mode 2 Stage 4 reviewers, pilot orgs deploying internal AI hubs. |
 | **Learning Hub & Presentation Creator** | [`learning-hub/`](../learning-hub/) | Active (`tools/presentation-creator`) | Instructional designers, AI-era curriculum authors. |
 | **Healthcare Disputes Thesis** | [`heathcare-disputes/`](../heathcare-disputes/) | Phase 0: Doctrine | Indian healthcare law & doctrinal legal researchers. |
 
@@ -46,6 +46,8 @@ These repositories are **private** on GitHub for IP, exam integrity, or pre-publ
 - **`agentic-scheduling`** (`sanchitnis/agentic-scheduling`) — Industry 5.0 digital-twin LLM robustness paper. *Needs:* OR/manufacturing faculty & multi-model benchmark reviewers.
 - **`ai-absorption-bottleneck`** *(local git repo)* — Knowledge-work verification bottleneck paper. *Needs:* Independent S6 verification/methodology auditors.
 - **`CourseDesign`** (`sanchitnis/CourseDesign`) — Agentic syllabi & microlearning decks. *Needs:* Faculty co-designers.
+- **`Grand-Challenge-mentor`** (`sanchitnis/Grand-Challenge-mentor`) — Kept as a separate standalone repo (awaiting initial seed/intent).
+- **`WhatsApp-Chat-Miner`** (`sanchitnis/WhatsApp-Chat-Miner`) — Kept as a separate standalone repo (awaiting initial seed/intent).
 
 ### D. Suggested Open Challenge Ideas (Pick Up & Spin Into a New Repo)
 In addition to the live [`bossofai.org/ideas`](https://bossofai.org/ideas) & [`bossofai.org/quests`](https://bossofai.org/quests) boards, these seed ideas (including concepts preserved from private `Problem-Library` and 1-commit seeds) are open for new student/faculty squads to adopt into their own dedicated GitHub repo:
@@ -59,14 +61,14 @@ In addition to the live [`bossofai.org/ideas`](https://bossofai.org/ideas) & [`b
 
 ---
 
-## Part 2: GitHub Repository Archive Recommendations (Reduce Clutter)
+## Part 2: GitHub Repository Archive Recommendations (Pending Review)
 
-Private playbooks and `research-philosophy` IP from `ai-playbooks` and `project-template` have been consolidated into private **`sanchitnis/srujana-boss`** (`06-Playbooks-And-Templates/`). The repositories below are recommended to **archive on GitHub** (`Settings -> Archive this repository`) so active ecosystems stay clean:
+Private playbooks and `research-philosophy` IP from `ai-playbooks` and `project-template` have been consolidated into private **`sanchitnis/srujana-boss`** (`06-Playbooks-And-Templates/`). `reva-ai-hub-web` has been generalized to **`organizations-ai-hub`** and moved under **`bossofaiorg/ai-transformation`**. **`Grand-Challenge-mentor`** and **`WhatsApp-Chat-Miner`** are **kept as separate repositories** (not archived). The remaining candidates below are queued for Sanjay's review as time permits:
 
-| Category | Repos Recommended to Archive | Reason |
+| Category | Repos Suggested for Review / Archiving | Reason |
 |---|---|---|
-| **Empty / Consolidated Playbook & Seed Shells** | `ai-playbooks`, `Grand-Challenge-mentor`, `WhatsApp-Chat-Miner` | 0 commits (`ai-playbooks` consolidated into `srujana-boss`). |
-| **Superseded Duplicates / Nested in `bossofai`** | `reva-ai-hub-web`, `learning-hub` *(standalone)*, `autovoila`, `whatsapp-knowledge-miner`, `start-ai-engineering`, `SecondBrain` | `reva-ai-hub-web` & `learning-hub` live inside `bossofai/aihub` & `bossofai/learning-hub`; `autovoila` lives in `agentic-scheduling`; `start-ai-engineering` overlaps `learn-ai-engineering`; `SecondBrain` is an uncustomized upstream fork. |
+| **Empty / Consolidated Playbook Shell** | `ai-playbooks` | 0 commits; consolidated into private `srujana-boss/06-Playbooks-And-Templates/`. |
+| **Moved / Superseded Duplicates** | `reva-ai-hub-web` *(moved)*, `learning-hub` *(standalone)*, `autovoila`, `whatsapp-knowledge-miner`, `start-ai-engineering`, `SecondBrain` | `reva-ai-hub-web` moved to `ai-transformation/organizations-ai-hub/`; `learning-hub` lives in `bossofai/learning-hub`; `autovoila` lives in `agentic-scheduling`; `start-ai-engineering` overlaps `learn-ai-engineering`; `SecondBrain` is an uncustomized upstream fork. |
 | **External Reference / Mirror Clones** | `gbrain`, `claude-plugins-official`, `openclaw-master-skills`, `science-skills`, `google-workspace-cli`, `knowledge-catalog`, `Python` | Upstream third-party mirrors; reference upstream directly instead of carrying stale forks. |
 | **Legacy Coursework, Event & Sandbox Repos** | `Probability-Models` (2017), `IA2-Test1-Session2` (2022), `CET-Cutoff-Analyser` (2025), `ProgrammingPractice`, `PDSteachingAssistant`, `ACPTeachingAssistant`, `MyToDoApp`, `SARAL`, `qm`, `grim-tome`, `aihacks`, `side-projects`, `StartResearch`, `India-AI-Impact-Summit-2026` | Completed/stale courses, past events, or one-off experiments. |
 | **1-Commit Seeds Folded Into Open Suggestions (Part 1D)** | `Kiro`, `agentic-architecture-studio`, `ai-grant-writer`, `the-primer`, `learning-control` | Archive the empty/1-commit shells unless actively promoted; their challenge ideas remain open in Part 1D above. |
