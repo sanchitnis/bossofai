@@ -1,7 +1,10 @@
 # Boss of AI — Combined Portfolio Strategy, Plan & Status
 
-> **Last scanned & verified**: `2026-11-26` (parent directory `d:\sanjay\` and `d:\sanjay\0 workspaces\`).
-> **Registry**: See [`projects/README.md`](./README.md) for the complete index of internal projects and federated GitHub repositories.
+> **Last scanned & verified**: `2026-12-02` (parent directory `d:\sanjay\`, `d:\sanjay\0 workspaces\`, and GitHub `sanchitnis` + `bossofaiorg`).
+> **Registry**: See [`projects/README.md`](./README.md) for the complete index of internal projects and federated GitHub repositories.  
+> **Collaborative Showcase & Archive List**: See [`projects/COLLABORATIVE_PROJECTS.md`](./COLLABORATIVE_PROJECTS.md).  
+> **Dec 10 Rollout Sprint Plan**: See [`planning/sprint_plan.md`](../planning/sprint_plan.md).  
+> **Private Chief-of-Staff Orchestration & Playbooks**: Maintained privately in `../srujana-boss` (`02-Strategic-Horizons/KEY_PROJECTS.md` and `06-Playbooks-And-Templates/`).
 
 ---
 

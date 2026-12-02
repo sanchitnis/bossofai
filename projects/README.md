@@ -4,7 +4,9 @@ Welcome to the **Federated Project Registry** of Boss of AI (`bossofai.org`). Wh
 1. **Core Lifecycle Projects** housed inside `bossofai/projects/`, and
 2. **Federated GitHub Repositories** in the parent workspace (`../`) — where each project maintains its own GitHub repository and a multi-folder `.code-workspace` adding `../bossofai`.
 
-> **Combined Strategy, Plan & Status**: Read [`PORTFOLIO_STRATEGY_AND_STATUS.md`](./PORTFOLIO_STRATEGY_AND_STATUS.md) for the portfolio-wide strategy, horizon plan, workspace audit, and cross-repo status summary.
+> **Combined Strategy, Plan & Status**: Read [`PORTFOLIO_STRATEGY_AND_STATUS.md`](./PORTFOLIO_STRATEGY_AND_STATUS.md) for the portfolio-wide strategy, horizon plan, workspace audit, and cross-repo status summary.  
+> **Open Collaborative Showcase & Archive Triage**: Read [`COLLABORATIVE_PROJECTS.md`](./COLLABORATIVE_PROJECTS.md) for the curated list of collaborative projects others can join or suggest (and the list of repos recommended for GitHub archiving).  
+> **Launch Sprint (Dec 10, 2026)**: See [`planning/sprint_plan.md`](../planning/sprint_plan.md).  
 > **Lifecycle & Verification Rules**: Every project follows the 6-stage **AI-Native Project Lifecycle** ([`ai-native-project-playbook.md`](../ai-native-project-playbook.md)) and the verification protocol ([`protocols/agentic-loops.md`](../protocols/agentic-loops.md)).
 
 ---
@@ -98,11 +100,11 @@ Scanned on `2026-11-26` across `d:\sanjay\` and `d:\sanjay\0 workspaces\`.
 | [`the-primer`](../../the-primer/) | [sanchitnis/the-primer](https://github.com/sanchitnis/the-primer.git) | `4L030the-primer.code-workspace` | `2026-08-11` (1 commit). Seed essay (`Exorcising us of the Primer.md`). | Decide whether to develop as pedagogy essay or integrate into `bossofai/wiki/`. |
 | [`Kiro`](../../Kiro/) | [sanchitnis/Kiro](https://github.com/sanchitnis/Kiro.git) | `3P026Kiro.code-workspace` | `2026-08-11` (1 commit). Street Vendor Platform (Bangalore) README seed. | Needs `0_context.md` / `1_intent.md` if activated as a civic/community PROdiGYM project. |
 | [`MyToDoApp`](../../MyToDoApp/) | [sanchitnis/MyToDoApp](https://github.com/sanchitnis/MyToDoApp.git) | `4P031MyToDoApp.code-workspace` | `2026-08-11` (1 commit). Minimal sandbox (`GEMINI.md` only). | Keep as sandbox or archive. |
-| [`ai-playbooks`](../../ai-playbooks/) | [sanchitnis/ai-playbooks](https://github.com/sanchitnis/ai-playbooks) | `0-AIplaybooks.code-workspace` | Empty repo (`HEAD` unborn, 0 commits); workspace pairs with local `../project-template`. | Commit initial playbooks or consolidate with `project-template`. |
-| [`Grand-Challenge-mentor`](../../Grand-Challenge-mentor/) | [sanchitnis/Grand-Challenge-mentor](https://github.com/sanchitnis/Grand-Challenge-mentor.git) | `4L029Grand-Challenge-mentor.code-workspace` | Empty repo (`HEAD` unborn, 0 commits). | Seed `0_context.md` & `1_intent.md` or archive. |
-| [`WhatsApp-Chat-Miner`](../../WhatsApp-Chat-Miner/) | [sanchitnis/WhatsApp-Chat-Miner](https://github.com/sanchitnis/WhatsApp-Chat-Miner.git) | `4M032WhatsApp-Chat-Miner.code-workspace` | Empty repo (`HEAD` unborn, 0 commits). | Seed or archive. |
+| [`ai-playbooks`](../../ai-playbooks/) | [sanchitnis/ai-playbooks](https://github.com/sanchitnis/ai-playbooks) | `0-AIplaybooks.code-workspace` | Consolidated into private `srujana-boss` (`06-Playbooks-And-Templates/`); 0-commit shell ready to archive on GitHub. | Archive on GitHub (`srujana-boss` holds private playbook IP). |
+| [`Grand-Challenge-mentor`](../../Grand-Challenge-mentor/) | [sanchitnis/Grand-Challenge-mentor](https://github.com/sanchitnis/Grand-Challenge-mentor.git) | `4L029Grand-Challenge-mentor.code-workspace` | Empty repo (`HEAD` unborn, 0 commits). | Archive on GitHub. |
+| [`WhatsApp-Chat-Miner`](../../WhatsApp-Chat-Miner/) | [sanchitnis/WhatsApp-Chat-Miner](https://github.com/sanchitnis/WhatsApp-Chat-Miner.git) | `4M032WhatsApp-Chat-Miner.code-workspace` | Empty repo (`HEAD` unborn, 0 commits). | Archive on GitHub. |
 | `prakamyagym/` *(non-git)* | *Not initialized* | `1C003prakamyagym.code-workspace` | Local hub with `AGENTS.md`, `projects/educator-pedagogy-empowerment`, `wiki/`, `.agents/skills/`. | Initialize git + GitHub repo if opening externally, or keep synced with `project3prodigym`. |
-| `project-template/` *(non-git)* | *Not initialized* | `0-AIplaybooks.code-workspace` | Local AI-Native Software Engineering template (`AGENTS.md`, `protocols/code_review_protocol.md`). | Push to GitHub (or `ai-playbooks`) so new software project repos can template from it. |
+| `project-template/` *(moved to `srujana-boss`)* | *Moved to `sanchitnis/srujana-boss`* | `0-AIplaybooks.code-workspace` | Consolidated into `srujana-boss/06-Playbooks-And-Templates/` (playbooks kept private; shareable templates used to pre-populate new repos). | Use `srujana-boss/scripts/new_project_repo.py` when starting a new software repo. |
 | `maths-research/` *(non-git)* | *Not initialized* | `2R024maths-research.code-workspace` | Local math research literature survey, `.tex` template, `.bib`, problem statements. | Initialize git + repo if inviting math collaborators. |
 | `teacher-training/` *(non-git)* | *Not initialized* | `3L025teacher-training.code-workspace` | Local folder with `📑 AI Teacher Training.docx`. | Consolidate inputs into `project1aigurukul` / `aigurukul` repo. |
 

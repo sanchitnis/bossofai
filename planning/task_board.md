@@ -1,6 +1,8 @@
 # PROJECT 0: META-VENTURE TASK BOARD
 
 > **Project 0 Directive**: Developing, deploying, and scaling **Project PRODIGY** as an AI-augmented Meta-Venture Studio. This task board tracks operational execution across human leads, student contributors, and AI subagents.
+>
+> 🚀 **Active Rollout Sprint (Dec 2 – Dec 10, 2026)**: [planning/sprint_plan.md](sprint_plan.md)
 
 ---
 
